@@ -1,5 +1,5 @@
 import Foundation
-// test for git 
+// test for git
 func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> Color?] {
     [
         "Step 0: Original code": {
@@ -55,8 +55,15 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // once.) You can achieve this by creating multiple intermediate variables, just like
             // `x` in the example above.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarColor: Color? = user.avatar?.style.backgroundColor
 
+            let result: Color?
+            if let avatarColorUnwrapped = avatarColor {
+                result = avatarColorUnwrapped
+            }else{
+                result = appTheme.backgroundColor
+            }
+            return result
             // Remember to run the tests when you have completed each step!
         },
 
