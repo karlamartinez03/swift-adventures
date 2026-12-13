@@ -170,7 +170,7 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
                 case .none:
                     result = appTheme.backgroundColor
             }
-            return result 
+            return result
         },
 
         "Step 4: Translate optional type names to full form": {
@@ -180,8 +180,21 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // use nil at all, but if it does, replace it with Optional.none instead. (You can also
             // say .none instead of Optional.none if Swift can already infer that it’s an Optional
             // from context, but for this exercise, we’re spelling everything out in full!)
-
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarColor: Optional<Color>
+            switch user.avatar {
+                case Optional.some(let avatarUnwrapped):
+                    avatarColor = avatarUnwrapped.style.backgroundColor
+                case Optional.none:
+                    avatarColor = Optional.none
+            }
+            let result: Optional<Color>
+            switch avatarColor {
+                case Optional.some(let avatarColorUnwrapped):
+                    result = avatarColorUnwrapped
+                case Optional.none:
+                    result = appTheme.backgroundColor
+            }
+            return result
         },
 
         "Step 5: Make implicit optional wrapping explicit": {
