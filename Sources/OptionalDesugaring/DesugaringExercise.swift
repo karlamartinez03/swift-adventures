@@ -258,8 +258,21 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     - Replace .backgroundColor → .backgroundColor.fakeOptional
             //
             // After doing this, your code should still compile and all the tests should still pass.
-
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarColor: FakeOptional<Color>
+            switch user.avatar.fakeOptional {
+                case FakeOptional.some(let avatarUnwrapped):
+                    avatarColor = avatarUnwrapped.style.backgroundColor.fakeOptional
+                case FakeOptional.none:
+                    avatarColor = FakeOptional.none
+            }
+            let result: FakeOptional<Color>
+            switch avatarColor {
+                case FakeOptional.some(let avatarColorUnwrapped):
+                    result = FakeOptional.some(avatarColorUnwrapped)
+                case FakeOptional.none:
+                    result = appTheme.backgroundColor.fakeOptional
+            }
+            return result
 
             // Run the tests one more time, and make sure it says:
             //
