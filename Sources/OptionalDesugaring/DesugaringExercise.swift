@@ -222,8 +222,21 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     let y: T? = x    // No sugar here; x is already optional
             //
             // Copy the previous implementation here and remove Swift’s automatic Optional wrapping.
-
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarColor: Optional<Color>
+            switch user.avatar {
+                case Optional.some(let avatarUnwrapped):
+                    avatarColor = avatarUnwrapped.style.backgroundColor
+                case Optional.none:
+                    avatarColor = Optional.none
+            }
+            let result: Optional<Color>
+            switch avatarColor {
+                case Optional.some(let avatarColorUnwrapped):
+                    result = Optional.some(avatarColorUnwrapped)
+                case Optional.none:
+                    result = appTheme.backgroundColor
+            }
+            return result
         },
 
         "Step 6: Verify desugaring using FakeOptional": { try { () -> FakeOptional<Color> in  // 🚨 DO NOT MODIFY THIS LINE! It ensures that you are returning a FakeOptional.
